@@ -136,6 +136,9 @@
             error = undefined;
             const jobCreated: Job = resp.data as Job;
             goto(resolve(`/jobs/${jobCreated.id}`));
+        } else if (resp.status == 400) {
+            if (resp.data) validationErrors = resp.data as ValidationErrors;
+            error = resp.message;
         } else {
             error = resp.message;
         }
