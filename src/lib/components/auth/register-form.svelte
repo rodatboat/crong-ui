@@ -51,6 +51,9 @@
         if (resp.status == 200) {
             error = undefined;
             goto(resolve("/login"));
+        } else if (resp.status == 400) {
+            if (resp.data) validationErrors = resp.data as ValidationErrors;
+            error = resp.message;
         } else {
             error = resp.message;
         }

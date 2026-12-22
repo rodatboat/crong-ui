@@ -40,6 +40,9 @@
                 auth.authenticate(resp.data.auth_token, resp.data as User);
                 goto(resolve("/"));
             }
+        } else if (resp.status == 400) {
+            if (resp.data) validationErrors = resp.data as ValidationErrors;
+            error = resp.message;
         } else {
             error = resp.message;
         }
